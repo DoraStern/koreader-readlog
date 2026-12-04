@@ -1,0 +1,40 @@
+{
+  "schema_version": "1",
+  "repo": {
+    "id": "readlog-repo",
+    "name": "Read log",
+    "url": "https://raw.githubusercontent.com/DoraStern/koreader-readlog/main/"
+  },
+  "packages": [
+    {
+      "id": "readlog",
+      "name": "Read log",
+      "version": "1.0.0",
+      "description": "Logs start and finish dates for each book and keeps a history of rereads.",
+      "author": "DoraStern",
+      "category": "utility",
+      "platforms": [
+        "koreader"
+      ],
+      "dependencies": [],
+      "conflicts": [],
+      "source": "https://github.com/DoraStern/koreader-readlog",
+      "source_type": "release",
+      "source_asset": "readlog.koplugin.zip",
+      "plugin_module": "readlog",
+      "assets": [
+        {
+          "arch": "any",
+          "asset": "readlog.koplugin.zip",
+          "url": "https://github.com/DoraStern/koreader-readlog/releases/download/v1.0.0/readlog.koplugin.zip",
+          "size": "4008"
+        }
+      ],
+      "size": "4008",
+      "published_at": "2026-12-04T09:25:28Z",
+      "updated_at": "2026-12-04T09:25:28Z",
+      "readme_url": "packages/koreader/readlog.koplugin/README.md",
+      "versions_url": "packages/koreader/readlog.koplugin/versions.json"
+    }
+  ]
+}

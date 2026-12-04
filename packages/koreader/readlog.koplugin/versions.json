@@ -1,0 +1,16 @@
+{
+  "releases": [
+    {
+      "tag_name": "v1.0.0",
+      "name": "Read log 1.0.0",
+      "prerelease": false,
+      "assets": [
+        {
+          "name": "readlog.koplugin.zip",
+          "url": "https://github.com/DoraStern/koreader-readlog/releases/download/v1.0.0/readlog.koplugin.zip",
+          "size": "4008"
+        }
+      ]
+    }
+  ]
+}
