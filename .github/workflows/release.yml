@@ -1,0 +1,44 @@
+name: Release
+
+# Push a tag like v1.0.0 (matching the VERSION file) to publish a release.
+# This builds readlog.koplugin.zip, attaches it to a GitHub release, and
+# refreshes manifest.json / versions.json on main so ZenPM sees the update.
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Tag must match VERSION
+        run: test "v$(cat VERSION)" = "$GITHUB_REF_NAME"
+
+      - name: Build zip and ZenPM index
+        run: python3 scripts/build.py --repo "$GITHUB_REPOSITORY" --out dist
+
+      - name: Create release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" dist/readlog.koplugin.zip \
+            --title "Read log ${GITHUB_REF_NAME#v}" --generate-notes
+
+      - name: Update index on main
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git fetch origin main
+          git checkout -B main origin/main
+          mkdir -p packages/koreader/readlog.koplugin
+          cp dist/manifest.json manifest.json
+          cp dist/packages/koreader/readlog.koplugin/versions.json packages/koreader/readlog.koplugin/versions.json
+          git add manifest.json packages
+          git diff --cached --quiet || git commit -m "Update ZenPM index for $GITHUB_REF_NAME"
+          git push origin main
