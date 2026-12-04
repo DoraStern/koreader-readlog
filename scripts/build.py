@@ -64,11 +64,15 @@ def main():
     prev = ROOT / PKG_REL / "versions.json"
     if prev.exists():
         releases = [r for r in json.loads(prev.read_text()).get("releases", []) if r.get("tag_name") != tag]
+        for r in releases:  # ZenPM wants numeric sizes in versions.json
+            for a in r.get("assets", []):
+                if "size" in a:
+                    a["size"] = int(a["size"])
     releases.insert(0, {
         "tag_name": tag,
         "name": f"Read log {version}",
         "prerelease": False,
-        "assets": [{"name": ASSET, "url": url, "size": str(size)}],
+        "assets": [{"name": ASSET, "url": url, "size": size}],  # number, not string
     })
     (out / PKG_REL / "versions.json").write_text(json.dumps({"releases": releases}, indent=2) + "\n")
 
